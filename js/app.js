@@ -6,6 +6,9 @@ const POSTS_DIR = 'posts/';
 const CHARS_PER_MINUTE = 500; // 한국어 기준 대략적인 읽기 속도
 
 const main = document.getElementById('main');
+const tagCloud = document.getElementById('tag-cloud');
+const toc = document.getElementById('toc');
+const tocList = document.getElementById('toc-list');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let postsPromise = null;
 let renderCount = 0;
@@ -122,7 +125,7 @@ function parseRoute() {
   return { name: 'notfound' };
 }
 
-// ---------- 화면 ----------
+// ---------- 공통 조각 ----------
 
 function setTitle(title) {
   document.title = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
@@ -131,8 +134,7 @@ function setTitle(title) {
 function formatDate(value) {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
   if (!m) return value;
-  const date = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+  return `${m[1]}.${m[2]}.${m[3]}`;
 }
 
 function metaHtml(post) {
@@ -148,12 +150,59 @@ function metaHtml(post) {
         .join('')}</ul>`
     : '';
 
-  return `<div class="post-meta"><p>${parts.join('<span aria-hidden="true">·</span>')}</p>${tags}</div>`;
+  return `<div class="post-meta"><p>${parts.join('<span aria-hidden="true">/</span>')}</p>${tags}</div>`;
 }
 
-function postCard(post) {
+function pageHeader(eyebrow, title, lead = '') {
+  return `<header class="page-header">
+    <p class="eyebrow">${eyebrow}</p>
+    <h1>${title}</h1>
+    ${lead ? `<p class="lead">${lead}</p>` : ''}
+  </header>`;
+}
+
+// ---------- 사이드바 ----------
+
+function renderTagCloud(posts, route) {
+  const counts = new Map();
+  for (const post of posts) {
+    for (const tag of post.tags) counts.set(tag, (counts.get(tag) || 0) + 1);
+  }
+  const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+  const active = route.name === 'list' ? '' : route.name === 'tag' ? route.tag : null;
+
+  const chip = (href, label, count, isActive) =>
+    `<li><a class="chip" href="${href}"${isActive ? ' aria-current="page"' : ''}>${label}<span class="count">${count}</span></a></li>`;
+
+  tagCloud.innerHTML =
+    chip('#/', '전체', posts.length, active === '') +
+    tags.map(([tag, count]) => chip(tagHref(tag), `#${escapeHtml(tag)}`, count, active === tag)).join('');
+}
+
+// 글 보기에서만, 제목이 2개 이상일 때 넓은 화면 사이드바에 목차를 보여준다
+function renderToc(route) {
+  const headings = route.name === 'post' ? [...main.querySelectorAll('.post-body h2, .post-body h3')] : [];
+  if (headings.length < 2) {
+    toc.hidden = true;
+    tocList.innerHTML = '';
+    return;
+  }
+  tocList.innerHTML = headings
+    .map((h) => {
+      const depth = h.tagName === 'H3' ? ' class="depth-3"' : '';
+      return `<li${depth}><a href="#${encodeURIComponent(h.id)}">${escapeHtml(h.textContent)}</a></li>`;
+    })
+    .join('');
+  toc.hidden = false;
+}
+
+// ---------- 화면 ----------
+
+function postCard(post, index) {
+  const number = String(index + 1).padStart(2, '0');
   return `<li>
     <article class="post-card">
+      <p class="post-card-index" aria-hidden="true">${number}</p>
       <h2 class="post-card-title"><a href="${postHref(post.slug)}">${escapeHtml(post.title)}</a></h2>
       ${post.description ? `<p class="post-card-desc">${escapeHtml(post.description)}</p>` : ''}
       ${metaHtml(post)}
@@ -166,11 +215,8 @@ function renderList(posts, tag) {
   setTitle(tag ? `#${tag}` : '');
 
   const header = tag
-    ? `<header class="page-header">
-        <h1>#${escapeHtml(tag)}</h1>
-        <p>${items.length}개의 글 · <a href="#/">전체 글 보기</a></p>
-      </header>`
-    : `<header class="page-header"><h1>최근 글</h1></header>`;
+    ? pageHeader('// TAG', `#${escapeHtml(tag)}`, `${items.length}개의 글 · <a href="#/">전체 글 보기</a>`)
+    : pageHeader('// INDEX', '최근 글', `총 ${items.length}개의 글`);
 
   const body = items.length
     ? `<ul class="post-list">${items.map(postCard).join('')}</ul>`
@@ -194,6 +240,7 @@ function renderPost(posts, slug) {
 
   setTitle(post.title);
   main.innerHTML = `
+    <p class="crumb"><a href="#/">~/blog</a> / <span>${escapeHtml(post.slug)}</span></p>
     <article class="post">
       <header class="post-header">
         <h1>${escapeHtml(post.title)}</h1>
@@ -208,14 +255,14 @@ function renderPost(posts, slug) {
             ${newer ? navLink(newer, 'next', '다음 글 →') : ''}
           </nav>`
         : ''
-    }
-    <p class="back"><a href="#/">목록으로 돌아가기</a></p>`;
+    }`;
 }
 
 function renderNotFound() {
   setTitle('페이지를 찾을 수 없음');
   main.innerHTML = `
     <div class="notice">
+      <p class="eyebrow">// 404</p>
       <h1>페이지를 찾을 수 없습니다</h1>
       <p>주소가 바뀌었거나 삭제된 글일 수 있습니다.</p>
       <p><a href="#/">글 목록으로 가기</a></p>
@@ -232,6 +279,7 @@ function renderError(err) {
       : '';
   main.innerHTML = `
     <div class="notice">
+      <p class="eyebrow">// ERROR</p>
       <h1>글을 불러오지 못했습니다</h1>
       <p>${escapeHtml(err.message)}</p>
       ${fileHint}
@@ -245,14 +293,17 @@ async function render(isNavigation = false) {
   try {
     const posts = await loadPosts();
     if (current !== renderCount) return; // 그 사이에 다른 주소로 이동함
+    renderTagCloud(posts, route);
     if (route.name === 'list') renderList(posts);
     else if (route.name === 'tag') renderList(posts, route.tag);
     else if (route.name === 'post') renderPost(posts, route.slug);
     else renderNotFound();
+    renderToc(route);
   } catch (err) {
     if (current !== renderCount) return;
     console.error(err);
     renderError(err);
+    renderToc({ name: 'error' });
   }
 
   if (isNavigation) {

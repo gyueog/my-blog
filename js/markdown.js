@@ -12,7 +12,7 @@ const TABLE_SEP_RE = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 const ALLOWED_SCHEMES = ['http', 'https', 'mailto', 'tel'];
 
 // 화면의 다른 요소와 겹치면 안 되는 id
-const RESERVED_IDS = ['main', 'theme-toggle', 'year'];
+const RESERVED_IDS = ['main', 'theme-toggle', 'year', 'tag-cloud', 'tags-heading', 'toc', 'toc-heading', 'toc-list'];
 
 export function escapeHtml(value) {
   return String(value)

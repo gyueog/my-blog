@@ -1,10 +1,10 @@
-// 다크/라이트 모드 전환
+// 네온(검은 배경) / 낮 모드 전환
 // <head>에서 가장 먼저(모듈이 아닌 일반 스크립트로) 실행해 첫 화면 깜빡임을 막는다.
+// 기본은 네온 테마이고, 사용자가 낮 모드를 고르면 그 선택을 기억한다.
 (function () {
   const KEY = 'theme';
-  const COLORS = { light: '#ffffff', dark: '#0f1115' };
+  const COLORS = { dark: '#050507', light: '#f6f6fa' };
   const root = document.documentElement;
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
 
   function getSaved() {
     try {
@@ -31,18 +31,13 @@
 
     const button = document.getElementById('theme-toggle');
     if (button) {
-      const label = theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환';
+      const label = theme === 'dark' ? '낮 모드로 전환' : '네온 모드로 전환';
       button.setAttribute('aria-label', label);
       button.title = label;
     }
   }
 
-  apply(getSaved() || (media.matches ? 'dark' : 'light'));
-
-  // 사용자가 직접 고른 적이 없으면 운영체제 설정 변경을 따라간다
-  media.addEventListener('change', (event) => {
-    if (!getSaved()) apply(event.matches ? 'dark' : 'light');
-  });
+  apply(getSaved() || 'dark');
 
   document.addEventListener('DOMContentLoaded', () => {
     apply(root.dataset.theme);
