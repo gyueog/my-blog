@@ -1,14 +1,28 @@
 # 운영체제가 만드는 파일
 Thumbs.db
+ehthumbs.db
 desktop.ini
 .DS_Store
+._*
 
-# 편집기 설정
+# 편집기 설정과 임시 파일
 .vscode/
 .idea/
+*.swp
+*~
+~$*
 
 # Claude 개인 설정
 .claude/settings.local.json
 
 # Node (로컬 서버를 npx로 실행할 때 생길 수 있음)
 node_modules/
+npm-debug.log*
+
+# 로그와 임시 파일
+*.log
+*.tmp
+
+# 비밀 정보 (API 키 등을 실수로 올리지 않도록)
+.env
+.env.*
