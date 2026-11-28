@@ -152,6 +152,7 @@ a:hover {
   grid-template-areas:
     "side"
     "main"
+    "apps"
     "foot";
   min-height: 100vh;
 }
@@ -188,6 +189,111 @@ main:focus {
 
 .site-footer p {
   margin: 0;
+}
+
+/* ============================================================
+   만든 웹앱 카드 (글 목록 아래, 모든 화면에 고정으로 보임)
+   ============================================================ */
+.apps-section {
+  grid-area: apps;
+  width: 100%;
+  max-width: calc(var(--content) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 3rem;
+}
+
+.apps-label {
+  margin: 0;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.apps-heading {
+  margin: 0.25rem 0 1rem;
+  color: var(--heading);
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+
+.app-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-card {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.app-card:hover,
+.app-card:focus-within {
+  border-color: var(--heading);
+  box-shadow: var(--glow-box);
+}
+
+.app-card-preview {
+  flex: none;
+  width: 5.5rem;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.app-card-body {
+  min-width: 0;
+}
+
+.app-card-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.app-card-title a {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+/* 카드 어디를 눌러도 앱으로 이동 */
+.app-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.app-card-title a:focus-visible {
+  outline: none;
+}
+
+.app-card:focus-within {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.app-card-desc {
+  margin: 0 0 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.app-card-meta {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
 }
 
 /* ============================================================
@@ -801,10 +907,20 @@ main:focus {
 @media (min-width: 960px) {
   .layout {
     grid-template-columns: 17rem minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 1fr auto auto;
     grid-template-areas:
       "side main"
+      "side apps"
       "side foot";
+  }
+
+  .apps-section {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .app-card-preview {
+    width: 7rem;
   }
 
   .sidebar {

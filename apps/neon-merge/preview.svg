@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="t">
+  <title id="t">네온 색 숫자 타일이 놓인 4×4 퍼즐 판</title>
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .cell { fill: #0d1117; }
+      .num { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 34px; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+  <rect width="400" height="400" fill="#050507"/>
+  <rect x="16" y="16" width="368" height="368" rx="12" fill="#0a0b10" stroke="#2b4a52" stroke-width="2"/>
+  <!-- 빈칸 16개 (칸 80, 간격 8) -->
+  <g>
+    <rect class="cell" x="28" y="28" width="80" height="80" rx="8"/>
+    <rect class="cell" x="116" y="28" width="80" height="80" rx="8"/>
+    <rect class="cell" x="204" y="28" width="80" height="80" rx="8"/>
+    <rect class="cell" x="292" y="28" width="80" height="80" rx="8"/>
+    <rect class="cell" x="28" y="116" width="80" height="80" rx="8"/>
+    <rect class="cell" x="116" y="116" width="80" height="80" rx="8"/>
+    <rect class="cell" x="204" y="116" width="80" height="80" rx="8"/>
+    <rect class="cell" x="292" y="116" width="80" height="80" rx="8"/>
+    <rect class="cell" x="28" y="204" width="80" height="80" rx="8"/>
+    <rect class="cell" x="116" y="204" width="80" height="80" rx="8"/>
+    <rect class="cell" x="204" y="204" width="80" height="80" rx="8"/>
+    <rect class="cell" x="292" y="204" width="80" height="80" rx="8"/>
+    <rect class="cell" x="28" y="292" width="80" height="80" rx="8"/>
+    <rect class="cell" x="116" y="292" width="80" height="80" rx="8"/>
+    <rect class="cell" x="204" y="292" width="80" height="80" rx="8"/>
+    <rect class="cell" x="292" y="292" width="80" height="80" rx="8"/>
+  </g>
+  <!-- 타일 -->
+  <g>
+    <rect x="29" y="29" width="78" height="78" rx="8" fill="#0d2a31" stroke="#00f0ff" stroke-width="2"/>
+    <text class="num" x="68" y="68" fill="#00f0ff">2</text>
+
+    <rect x="205" y="29" width="78" height="78" rx="8" fill="#10300f" stroke="#39ff14" stroke-width="2"/>
+    <text class="num" x="244" y="68" fill="#39ff14">8</text>
+
+    <rect x="117" y="117" width="78" height="78" rx="8" fill="#2c1129" stroke="#ff4fd8" stroke-width="2"/>
+    <text class="num" x="156" y="156" fill="#ff4fd8">32</text>
+
+    <rect x="293" y="117" width="78" height="78" rx="8" fill="#13212f" stroke="#5cc8ff" stroke-width="2"/>
+    <text class="num" x="332" y="156" fill="#5cc8ff">4</text>
+
+    <rect x="29" y="205" width="78" height="78" rx="8" fill="#221a31" stroke="#b98cff" stroke-width="2"/>
+    <text class="num" x="68" y="244" fill="#b98cff">64</text>
+
+    <g filter="url(#glow)">
+      <rect x="205" y="205" width="78" height="78" rx="8" fill="#2c1520" stroke="#ff6fa5" stroke-width="2"/>
+    </g>
+    <text class="num" x="244" y="244" fill="#ff6fa5" style="font-size:30px">128</text>
+
+    <g filter="url(#glow)">
+      <rect x="117" y="293" width="78" height="78" rx="8" fill="#1a2e2f" stroke="#a8fff4" stroke-width="2"/>
+    </g>
+    <text class="num" x="156" y="332" fill="#a8fff4" style="font-size:30px">256</text>
+
+    <rect x="293" y="293" width="78" height="78" rx="8" fill="#0d2a31" stroke="#00f0ff" stroke-width="2"/>
+    <text class="num" x="332" y="332" fill="#00f0ff">2</text>
+  </g>
+</svg>
