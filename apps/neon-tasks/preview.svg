@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="t">
+  <title id="t">네온 색 체크 표시가 붙은 할 일 목록 화면</title>
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .row { fill: none; stroke: #1b2429; stroke-width: 1; }
+      .bar { fill: #d4fbe9; }
+      .bar-done { fill: #6f9488; }
+    </style>
+  </defs>
+  <rect width="400" height="400" fill="#050507"/>
+  <rect x="16" y="16" width="368" height="368" rx="12" fill="#0a0b10" stroke="#2b4a52" stroke-width="2"/>
+
+  <!-- 로고와 상태줄 -->
+  <text class="mono" x="40" y="66" font-size="26" font-weight="700" fill="#00f0ff" filter="url(#glow)" letter-spacing="2">NEON_TASKS</text>
+  <rect x="226" y="45" width="14" height="26" fill="#39ff14" filter="url(#glow)"/>
+  <text class="mono" x="40" y="100" font-size="15" fill="#39ff14">// 남은 할 일 2개</text>
+
+  <!-- 입력 폼 -->
+  <rect x="40" y="118" width="244" height="40" rx="8" fill="#050507" stroke="#2b4a52" stroke-width="1.5"/>
+  <rect x="294" y="118" width="66" height="40" rx="8" fill="none" stroke="#ff4fd8" stroke-width="2" filter="url(#glow)"/>
+  <text x="327" y="144" font-size="16" font-weight="700" fill="#ff4fd8" text-anchor="middle" font-family="sans-serif">추가</text>
+
+  <!-- 항목 1: 진행 중 -->
+  <line class="row" x1="40" y1="178" x2="360" y2="178"/>
+  <rect x="44" y="192" width="22" height="22" rx="5" fill="none" stroke="#00f0ff" stroke-width="2.5"/>
+  <rect class="bar" x="80" y="198" width="170" height="10" rx="5"/>
+  <text x="344" y="210" font-size="16" fill="#7fa99b" text-anchor="middle" font-family="sans-serif">✕</text>
+
+  <!-- 항목 2: 완료 -->
+  <line class="row" x1="40" y1="228" x2="360" y2="228"/>
+  <rect x="44" y="242" width="22" height="22" rx="5" fill="#39ff14" stroke="#39ff14" stroke-width="2.5" filter="url(#glow)"/>
+  <path d="M49 253 l5 5 l9 -10" fill="none" stroke="#050507" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="bar-done" x="80" y="248" width="120" height="10" rx="5"/>
+  <line x1="76" y1="253" x2="204" y2="253" stroke="#6f9488" stroke-width="2"/>
+  <text x="344" y="260" font-size="16" fill="#7fa99b" text-anchor="middle" font-family="sans-serif">✕</text>
+
+  <!-- 항목 3: 진행 중 -->
+  <line class="row" x1="40" y1="278" x2="360" y2="278"/>
+  <rect x="44" y="292" width="22" height="22" rx="5" fill="none" stroke="#00f0ff" stroke-width="2.5"/>
+  <rect class="bar" x="80" y="298" width="140" height="10" rx="5"/>
+  <text x="344" y="310" font-size="16" fill="#7fa99b" text-anchor="middle" font-family="sans-serif">✕</text>
+  <line class="row" x1="40" y1="328" x2="360" y2="328"/>
+
+  <!-- 완료한 항목 지우기 -->
+  <rect x="236" y="340" width="124" height="30" rx="7" fill="#0a0b10" stroke="#2b4a52" stroke-width="1.5"/>
+  <rect x="252" y="352" width="92" height="6" rx="3" fill="#7fa99b"/>
+</svg>
